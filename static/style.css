@@ -1,0 +1,230 @@
+/* =========================================================
+   PROFESSIONAL DARK THEME (Production-safe)
+   - CSS variables for consistent contrast
+   - Readable text on buttons/controls
+   - Card/metrics styling
+========================================================= */
+
+:root {
+  /* Required theme */
+  --bg: #0b1120;
+  --panel: #111827;
+  --panel-2: #0f172a;
+  --panel-3: #0b1224;
+
+  --text: #f9fafb;
+  --muted: rgba(249, 250, 251, 0.72);
+  --muted-2: rgba(249, 250, 251, 0.55);
+
+  --border: rgba(249, 250, 251, 0.12);
+  --border-strong: rgba(249, 250, 251, 0.18);
+
+  --primary: #6366f1;
+  --accent: #ec4899;
+  --danger: #ef4444;
+
+  --btn-bg: #0f172a;
+  --btn-text: #f9fafb;
+  --btn-border: rgba(249, 250, 251, 0.18);
+  --btn-hover: #111c36;
+
+  --radius: 0px;
+  --shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.stApp {
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+  background-color: var(--panel) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+/* Typography / font */
+.block-container,
+.block-container * {
+  font-family: "AdobeClean", sans-serif !important;
+  color: var(--text) !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--text) !important;
+}
+
+/* Ensure paragraphs/labels are not dark on dark */
+p,
+li,
+span,
+label,
+.stMarkdown,
+.stTextInput label,
+.stNumberInput label {
+  color: var(--text) !important;
+}
+
+[data-baseweb="select"] *,
+[data-baseweb="popover"] *,
+[data-baseweb="menu"] * {
+  color: var(--text) !important;
+}
+
+/* =========================================================
+   BUTTONS + HOVER
+========================================================= */
+button,
+.stButton button,
+.stDownloadButton button,
+[data-testid="stButton"] button,
+.MuiBox-root button,
+.MuiButtonBase-root,
+.MuiButton-root {
+  background-color: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  border: 1px solid var(--btn-border) !important;
+  border-radius: var(--radius) !important;
+
+  box-shadow: none !important;
+}
+
+button:hover,
+.stButton button:hover,
+.stDownloadButton button:hover,
+[data-testid="stButton"] button:hover,
+.MuiButton-root:hover,
+.MuiButtonBase-root:hover {
+  background-color: var(--btn-hover) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* Disabled buttons should remain readable */
+button:disabled,
+.stButton button:disabled {
+  opacity: 0.65 !important;
+  color: var(--text) !important;
+}
+
+/* =========================================================
+   INPUTS / CONTROLS
+========================================================= */
+input,
+textarea,
+.stTextInput,
+.stTextArea,
+.stNumberInput,
+.stSlider,
+.stCheckbox,
+.stRadio,
+.stToggle,
+.stMultiselect,
+[data-testid="stTextInput"]>div,
+[data-testid="stNumberInputContainer"],
+[data-baseweb="select"]>div,
+[data-baseweb="menu"],
+[data-baseweb="popover"] ul,
+[data-testid="stBaseButton-secondaryFormSubmit"] {
+  border-radius: var(--radius) !important;
+  color: var(--text) !important;
+}
+
+input,
+textarea {
+  background-color: var(--panel-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+
+.stTextInput input,
+.stTextArea textarea {
+  color: var(--text) !important;
+}
+
+/* Focus ring */
+input:focus,
+textarea:focus {
+  outline: none !important;
+  border: 1px solid rgba(42, 245, 152, 0.8) !important;
+  box-shadow: 0 0 0 3px rgba(42, 245, 152, 0.15) !important;
+}
+
+/* =========================================================
+   PANELS / CARDS / METRICS
+========================================================= */
+.stContainer,
+.stExpander,
+.stTabs,
+.stColumns,
+.stPopover,
+.stAlertContainer,
+.stStatusContainer,
+.stMetric,
+.stTable,
+.stDataFrame,
+.stForm,
+.stSelectbox {
+  border-radius: var(--radius) !important;
+  background-color: transparent !important;
+}
+
+[data-testid="stMetric"] {
+  background-color: var(--panel-2) !important;
+  border: 1px solid var(--border) !important;
+  padding: 1rem 1.2rem !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+[data-testid="stMetricValue"] {
+  font-size: 1.6rem !important;
+  font-weight: 500 !important;
+  color: var(--text) !important;
+}
+
+[data-testid="stMetricLabel"] {
+  font-size: 15px !important;
+  opacity: 0.75;
+  color: var(--muted) !important;
+}
+
+.stDataFrame,
+.stDataFrame * {
+  color: var(--text) !important;
+  background-color: transparent !important;
+  border-radius: var(--radius) !important;
+}
+
+/* Tables */
+.stDataFrame thead th {
+  background-color: var(--panel-3) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.stDataFrame tbody td {
+  border-top: 1px solid var(--border) !important;
+  color: var(--text) !important;
+}
+
+/* =========================================================
+   LINKS / ACCENTS
+========================================================= */
+a {
+  color: var(--accent) !important;
+  text-decoration: none !important;
+}
+
+a:hover {
+  text-decoration: underline !important;
+}
+
+/* =========================================================
+   FIX: avoid any black text on dark buttons via iframe injection
+   (WebRTC UI uses Material-UI styles; the injected patch handles buttons,
+   but we keep base styles readable here.)
+========================================================= */
